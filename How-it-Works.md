@@ -42,8 +42,8 @@ tag`<div>${text}</div>`
 ```
 prints:
 ```bash
-strings: ["a", "b", raw: Array(2)]
-values: [1]
+strings: ["<div>", "</div>", raw: Array(2)]
+values: ["abc"]
 ```
 
 A tag function can return any object, it does not have to return a string.
