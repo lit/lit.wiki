@@ -1,6 +1,6 @@
 # About this Document
 
-This is a deep-dive into how lit-html works, what makes it fast,how the code is organized, what could be improved. It's intended for contributors, web platform engineers, security reviewers, technical decision-makers, authors of similar libraries, or anyone who is very interested in the inner workings of the library.
+This is a deep-dive into how lit-html works, what makes it fast, how the code is organized, and what could be improved. It's intended for contributors, web platform engineers, security reviewers, technical decision-makers, authors of similar libraries, or anyone who is very interested in the inner workings of the library.
 
 The source code itself is generally optimized to be read and we try to be as clear and self-documenting as possible, erring on the side of verbosity, with numerous comments when needed to explain why code is written as it is. We expect the source to be optimized by tools, so we can keep it understandable by humans.
 
@@ -17,7 +17,7 @@ The key that enables this is separating static parts of templates from the dynam
 lit-html is comparable in many ways to virtual-DOM approaches, but it works without storing a separate representation of the DOM in memory, or computing DOM diffs like virtual-DOM libraries must do.
 * Where VDOMs work at the level of the DOM representation of a UI, lit-html works at the _value_ level.
 * lit-html UIs are values, like VDOM, but instead of each DOM node being represented as a single value, the DOM structure is represented by a reference to a template.
-* The tree of values that's used to create DOM is more sparse than the associated DOM tree, so traversing it when neccessary is faster.
+* The tree of values that's used to create DOM is more sparse than the associated DOM tree, so traversing it when necessary is faster.
 * lit-html doesn't need to track
 
 
@@ -85,13 +85,13 @@ So the strings argument can be used as a cache key. lit-html uses this to do tem
 
 The [`<template>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) is a container for _inert_ HTML content. Its contents are parsed, but not rendered: scripts don't run, styles don't apply, Custom Elements don't upgrade, etc. 
 
-During parsing, or when setting `innerHTML`, nodes that would normally become children in other elements, are moved into the template's _content_ fragment: a `DocumentFrament` accessible via the `.content` property. A template's contents can be cloned or imported into a Document, which makes the cloned nodes active.
+During parsing, or when setting `innerHTML`, nodes that would normally become children in other elements, are moved into the template's _content_ fragment: a `DocumentFragment` accessible via the `.content` property. A template's contents can be cloned or imported into a Document, which makes the cloned nodes active.
 
 # Rendering
 
-lit-html templates are only a description of the UI. They must be rendered to effect the DOM. While there are a few interal phases to rendering, to the author there appear to be only two: define and render.
+lit-html templates are only a description of the UI. They must be rendered to affect the DOM. While there are a few internal phases to rendering, to the author there appear to be only two: define and render.
 
-Template are most often written as functions that retutn a lit-html `TemplateResult`:
+Template are most often written as functions that return a lit-html `TemplateResult`:
 
 ```js
 let f = (state) => html`<h1>${state.title}</h1>`;
@@ -109,7 +109,7 @@ Then rendered to a specific container:
 render(ui, container);
 ```
 
-`render()` can be called multiple times with results of the same template, but different state, and the DOM will be updated to match the state. From the authors pont-of-view there's little difference between an initial render and an update.
+`render()` can be called multiple times with results of the same template, but different state, and the DOM will be updated to match the state. From the authors point of view there's little difference between an initial render and an update.
 
 # Phases of Template Rendering
 
@@ -119,7 +119,7 @@ Templates go through distinct phases when rendering. Some of the work for render
 
 Templates are defined with the `html` template tag. This tag does very little work - it only captures the current values and a reference to the strings object, and returns this as a `TemplateResult.
 
-lit-html syntax is configurable via `TemplateProcessor`s. The specifics of using a `.`, `@`, and `?` prefixes for attribute names to denote property, event and boolean attribute bindings is only how the default `TemplateProcessor` works. It's important that the syntax of a template is fixed at definition time so that it's meaning and behavior doesn't change if it's rendered by a different library. That is - it's the template _author_ who needs to control the syntax, not the code that renders.
+lit-html syntax is configurable via `TemplateProcessor`s. The specifics of using a `.`, `@`, and `?` prefixes for attribute names to denote property, event and boolean attribute bindings is only how the default `TemplateProcessor` works. It's important that the syntax of a template is fixed at definition time so that its meaning and behavior doesn't change if it's rendered by a different library. That is - it's the template _author_ who needs to control the syntax, not the code that renders.
 
 So, `TemplateResult` also contains a reference to the `TemplateProcessor` to be used.
 
@@ -149,7 +149,7 @@ This means that evaluating a template expression can be _extremely_ fast. It's o
 
 ## 2. Prepare
 
-When a template is rendered for the very first time on a page, it must be prepared. Preparation creates a `<template>` element that be cloned to create new instanced, and metadata about the expressions in a template so that updatable Parts can be created for the instance.
+When a template is rendered for the very first time on a page, it must be prepared. Preparation creates a `<template>` element that be cloned to create new instances, and metadata about the expressions in a template so that updatable Parts can be created for the instance.
 
 ### 2.1. Join the template's string literals with a marker string.
 
@@ -187,7 +187,7 @@ _Note: We could possibly do better here. See: https://github.com/Polymer/lit-htm
 
 #### Comment
 
-Comment usually either an expression marker, or a user-written comment with no expression associated with them. Occaisionally though a user may have written an expression inside a comment. This is especially easy to do with IDEs that help comment out code sections and are inline-html aware. We might see a comment like `<!--<div>${text}</div>--!>` in the template text, so we must scan comments for marker text.
+Comment usually either an expression marker, or a user-written comment with no expression associated with them. Occasionally though a user may have written an expression inside a comment. This is especially easy to do with IDEs that help comment out code sections and are inline-html aware. We might see a comment like `<!--<div>${text}</div>-->` in the template text, so we must scan comments for marker text.
 
 ## 3. Create
 
@@ -207,13 +207,13 @@ let postTemplate = (post) => html`
 `;
 ```
 
-The `TempalteResult` returned from `postBodyTemplate(post.body)` is rendered to the `NodePart` defined by the expression markers.
+The `TemplateResult` returned from `postBodyTemplate(post.body)` is rendered to the `NodePart` defined by the expression markers.
 </blockquote>
 
 <blockquote>
 Note: When a `TemplateResult` is rendered to a container or Part we get its `Template` via a template factory function that's passed to `render()` via the options argument. A template factory is responsible for creating and caching `Template` objects.
 
-This abstraction is neccessary because certain extensions to lit-html may need to modify templates or cache based on additional keys. The included `shady-render.js` library uses `ShadyCSS` (part of the Shadow DOM poyfills) to modify templates for CSS scoping, and caches templates based on their scope identifier in addition to their template strings.
+This abstraction is necessary because certain extensions to lit-html may need to modify templates or cache based on additional keys. The included `shady-render.js` library uses `ShadyCSS` (part of the Shadow DOM polyfills) to modify templates for CSS scoping, and caches templates based on their scope identifier in addition to their template strings.
 
 The template factory is what initiates the Prepare step if a `Template` is not yet in the cache.
 </blockquote>
@@ -232,7 +232,7 @@ In general, Custom Elements are barred from modifying their own DOM, and we don'
 
 ### 3.2 Create Parts
 
-After cloning, `TemplateInstance#_clone()` walks the cloned contents so that we can associate nodes with expression metadata by depth-first-index. We we get to a node that has an associated expression we call the `TemplateProcessor` function with the node and expression metdata to create a Part. The `TemplateProcessor` will return either a `NodePart`, `AttributePart`, `PropertyPart`, `EventPart` or `BooleanAttibutePart` based on expression position and/or attribute name.
+After cloning, `TemplateInstance#_clone()` walks the cloned contents so that we can associate nodes with expression metadata by depth-first-index. When we get to a node that has an associated expression we call the `TemplateProcessor` function with the node and expression metadata to create a Part. The `TemplateProcessor` will return either a `NodePart`, `AttributePart`, `PropertyPart`, `EventPart` or `BooleanAttributePart` based on expression position and/or attribute name.
 
 When we encounter `<template>` nodes in the tree, we recurse into their content fragments to find any other expressions and create their Parts.
 
@@ -242,9 +242,9 @@ The update step, which is performed for initial renders as well, is performed in
 
 Updates are performed in two phases: setting values, and commit. `update()` simply iterates through each part and value (the parts array and values array are always the same length) and calls `part.setvalue(v)` for each part. Then it iterates though the parts again and calls `part.commit()`.
 
-This two-phase design let's attributes and proeprties that have multiple parts associated with them be commited only once.
+This two-phase design lets attributes and properties that have multiple parts associated with them be committed only once.
 
-The heavy-lifting of the update phase is done by the parts themselves, in `setValue()` and `commit()`, and in `AttributeCommiter` and `PropertyCommiter`.
+The heavy-lifting of the update phase is done by the parts themselves, in `setValue()` and `commit()`, and in `AttributeCommitter` and `PropertyCommitter`.
 
 _TODO: finish update section_
 
