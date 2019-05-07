@@ -165,7 +165,7 @@ Generating the HTML is currently the responsibility of `TemplateResult`, mostly 
 
 The HTML string from step 2.1 is simply used to set the `innerHTML` of a new `<template>` element. This causes the browser to parse the template HTML. Text-position markers that were written as comments are parsed into comment nodes.
 
-Because this step does not use any provided values (and because template's are inert), this step is safe from XSS vulnerabilities or other malicious input.
+Because this step does not use any provided values (and because templates are inert), this step is safe from XSS vulnerabilities or other malicious input.
 
 ### 2.3. Create a lit-html `Template` object
 
