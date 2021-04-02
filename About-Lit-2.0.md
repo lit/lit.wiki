@@ -30,12 +30,12 @@ It also includes a new "labs" org where we we're publishing new features or libr
 ## Backwards compatibility
 Even though this is a new major version and contains some breaking changes, we have tried to make the breaking changes as small as possible, and to add new features to the current versions to enable forward-compatibility and ease migration.
 
-For most users the new versions will be drop-in replacements. The main lit-html and LitElement APIs have not changed. The most significant break change is in the lit-html directive definition API, which we changed to make easier to use and more SSR-friendly. We've added most of this API to lit-html 1.4.0.
+For most users the new versions will be drop-in replacements. The main lit-html and LitElement APIs have not changed. The most significant breaking change is in the lit-html directive definition API, which we changed to make easier to use and more SSR-friendly. We've added most of this API to lit-html 1.4.0.
 
 # Motivation
 lit-html and LitElement have been stable and their usage has been growing healthily since their initial release 3 years ago. There were no major problems with the current versions that needed fixing, but we saw some opportunities to make improvements with breaking changes. A lot of these were discovered when developing SSR for Lit.
 
-* lit-html allowed for an extreme amount of customization - you could completely change the syntax and create dynamic parts anywhere. This customization was never well supported in tools though (linters, etc) and wouldn't be supported in SSR. We simplified the codebase and improved perf by removing it
+* lit-html allowed for an extreme amount of customization - you could completely change the syntax and create dynamic parts anywhere. This customization was never well supported in tools though (linters, etc) and wouldn't be supported in SSR. We simplified the codebase and improved perf by removing it.
 * Directives were hard to write and make compatible with SSR.
 * Browsers have fixed bugs. In particular working around one Safari template literal bug had a perf impact for all browsers.
 * Modern browsers had to pay for IE support. We wanted to be able to optimize better for modern browsers.
