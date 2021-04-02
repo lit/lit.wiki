@@ -30,7 +30,7 @@ Even though this is a new major version and contains some breaking changes, we h
 
 For most users the new versions will be drop-in replacements. The main lit-html and LitElement APIs have not changed. The most significant breaking change is in the lit-html directive definition API, which we changed to make easier to use and more SSR-friendly. We've added most of this API to lit-html 1.4.0.
 
-See the [Lit 2.0 Upgrade Guide](https://github.com/Polymer/lit-html/wiki/Lit-2.0-Upgrade-Guide) for a step-by-step guide to upgrading existing code to Lit 2.0.
+See the [Lit 2.0 Upgrade Guide](https://github.com/Polymer/lit-html/wiki/Lit-2.0-Upgrade-Guide) for a step-by-step guide to upgrading existing code to Lit 2.0 and a full list of minor breaking changes.
 
 # Motivation
 lit-html and LitElement have been stable and their usage has been growing healthily since their initial release 3 years ago. There were no major problems with the current versions that needed fixing, but we saw some opportunities to make improvements with breaking changes. A lot of these were discovered when developing SSR for Lit.
