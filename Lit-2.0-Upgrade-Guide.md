@@ -225,3 +225,13 @@ update callbacks will be called if/when the element is re-connected.
 * The `templateFactory` option of `RenderOptions` has been removed.
 * `TemplateProcessor` has been removed.
 * Symbols are not converted to a string before mutating DOM, so passing a Symbol to an attribute or text binding will result in an exception.
+
+## Forward-compatible migration
+
+lit-html 1.4.0 adds a number of forward-compatible modules to assist migration from 1.x to 2.x, so that many of the changes to prepare for Lit 2.0 can be done incrementally in the 1.x codebase before upgrading the entire app.
+
+* `lit-html/directive.js` - Class-based directive API
+* `lit-html/async-directive.js` - Class based async directive API (note `disconnected` and `reconnected` callbacks will not be called in 1.x)
+* `lit-html/directive-helpers.js` - Provides forward-compatible implementation of `isTemplateResult`
+
+In addition, imports from lit-html 1.x and lit-element 2.x will continue to work after upgrading to the Lit 2.0 versions (lit-html 2.x and lit-element 3.x). However, once all components are upgraded in an app, we recommend switching imports to the `lit` package as described above, as the separate packages may be deprecated in future major releases.
