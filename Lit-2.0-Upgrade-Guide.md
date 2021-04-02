@@ -1,4 +1,4 @@
-Lit 2.0 is designed to work with most code written for LitElement 2.x and lit-html 1.x. There are a small number of changes required to migrate your code to Lit 2.0. The high-level changes required include:
+[Lit 2.0](https://github.com/Polymer/lit-html/wiki/About-Lit-2.0) is designed to work with most code written for LitElement 2.x and lit-html 1.x. There are a small number of changes required to migrate your code to Lit 2.0. The high-level changes required include:
 
 1. Updating npm packages and import paths.
 1. Loading `polyfill-support` script when loading the webcomponents polyfills.
