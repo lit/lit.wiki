@@ -65,8 +65,8 @@ Lit 2.0 still supports the same browsers down to IE11. However, given the broad 
 In general, any time you use the `webcomponents` polyfills, you should also load the `lit/polyfill-support.js` support file once on the page, similar to a polyfill. For example:
 
 ```html
-<script src="node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js">
-<script src="node_modules/lit/platform-support.js">
+<script src="node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
+<script src="node_modules/lit/platform-support.js"></script>
 ```
 
 If using [`@web/test-runner`](https://modern-web.dev/docs/test-runner/overview/) or [`@web/dev-server`](https://modern-web.dev/docs/dev-server/overview/) with the [`legacyPlugin`](https://modern-web.dev/docs/dev-server/plugins/legacy/) for development, adding the following configuration to your `web-test-runner.config.js` or `web-dev-server.config.js` file will configure it to automatically inject the support file when needed:
