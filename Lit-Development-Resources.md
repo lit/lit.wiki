@@ -1,7 +1,5 @@
 # TypeScript Compiler API & Related Tools Notes
 
-@kschaaf
-
 
 ## TypeScript Compiler API
 
